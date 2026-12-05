@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Наводка — клиенты для фрилансера среди местного бизнеса</title>
+<meta name="description" content="Бесплатная программа для Mac, Windows и iPhone: находит местный бизнес, показывает, чем вы можете ему помочь, и помогает написать первое сообщение. Отправляете — вы сами.">
+<meta property="og:title" content="Наводка — клиенты рядом">
+<meta property="og:description" content="Находит местный бизнес без сайта, проверяет факты и помогает написать первое сообщение. Mac, Windows, iPhone. Бесплатно.">
+<meta property="og:image" content="icon-180.png">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/manrope-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2116}
+
+:root{
+  --bg:#050608;--bg2:#09090b;--surface:#111113;--surface2:#18181b;--surface3:#232327;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+  --text:#fafafa;--text2:#a1a1aa;--text3:#71717a;
+  --amber:#fdba74;--amber-bg:rgba(253,186,116,.11);--violet:#c4b5fd;--violet-bg:rgba(196,181,253,.12);
+  --red:#fca5a5;--red-bg:rgba(252,165,165,.11);--green:#86efac;--green-bg:rgba(134,239,172,.09);
+  --font:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+::selection{background:#fff;color:#000}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.mono{font-family:var(--mono)}
+
+/* Фон: сетка как в программе + свет за курсором */
+.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:128px 128px,128px 128px,32px 32px,32px 32px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+.cursor-glow{position:fixed;z-index:-1;pointer-events:none;width:640px;height:640px;left:0;top:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.06),transparent 62%);transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+
+/* Шапка */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,100% - 24px);display:flex;align-items:center;gap:18px;
+  padding:9px 9px 9px 14px;border-radius:18px;background:rgba(12,12,14,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid var(--border);transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(12,12,14,.86);border-color:var(--border2)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:9px}
+.nav-links{display:flex;gap:4px;margin-left:12px}
+.nav-links a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--text2);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav .btn{margin-left:auto}
+@media(max-width:820px){.nav-links{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;border-radius:13px;font:700 15px var(--font);
+  border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--surface2)}
+.btn.primary{background:#fafafa;color:#09090b;border-color:#fafafa;box-shadow:0 10px 40px -10px rgba(255,255,255,.35)}
+.btn.primary:hover{background:#fff;box-shadow:0 16px 50px -10px rgba(255,255,255,.5)}
+.btn.lg{height:54px;padding:0 26px;font-size:16px;border-radius:15px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Первый экран */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding:120px 0 60px}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:110px;gap:10px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--border2);background:rgba(255,255,255,.03);
+  font:500 12.5px var(--mono);color:var(--text2);letter-spacing:.02em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font-size:clamp(40px,6.4vw,82px);line-height:.98;letter-spacing:-.045em;margin:22px 0 22px;font-weight:800}
+h1 .dim{color:var(--text3)}
+h1 .word{display:inline-block;opacity:0;transform:translateY(.35em) rotateX(-40deg);transform-origin:50% 100%;animation:wordin .9s var(--ease) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--text2);max-width:560px;margin:0 0 32px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta-note{display:block;margin-top:16px;font-size:13px;color:var(--text3)}
+.fade-up{opacity:0;transform:translateY(18px);animation:fadeup .9s var(--ease) forwards}
+@keyframes fadeup{to{opacity:1;transform:none}}
+
+.stage{position:relative;height:min(640px,72vh);min-height:420px}
+@media(max-width:980px){.stage{height:460px;min-height:0}}
+#city{position:absolute;inset:-6% -10%;width:120%;height:112%;cursor:grab;touch-action:pan-y}
+#city:active{cursor:grabbing}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;font:600 13px var(--font);white-space:nowrap;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border2);background:rgba(17,17,19,.72);pointer-events:none;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.8);transition:transform .25s linear;will-change:transform}
+.chip i{width:7px;height:7px;border-radius:50%}
+.chip.a{color:var(--amber)}.chip.a i{background:var(--amber)}
+.chip.v{color:var(--violet)}.chip.v i{background:var(--violet)}
+.chip.g{color:var(--green)}.chip.g i{background:var(--green)}
+.chip.r{color:var(--red)}.chip.r i{background:var(--red)}
+.chip.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.drag-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font:12px var(--mono);color:var(--text3);display:flex;gap:8px;align-items:center;pointer-events:none}
+
+/* Бегущая строка */
+.ticker{border-block:1px solid var(--border);overflow:hidden;padding:18px 0;background:rgba(255,255,255,.012)}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:tick 40s linear infinite}
+.ticker span{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--text2);white-space:nowrap}
+.ticker span::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--text3)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Секции */
+section{position:relative;padding:130px 0}
+@media(max-width:700px){section{padding:90px 0}}
+.kicker{font:500 12.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--text3)}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.04em;margin:16px 0 18px;font-weight:800}
+h2 .dim{color:var(--text3)}
+.sub{font-size:18px;color:var(--text2);max-width:640px;margin:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* Путь: липкий экран со сменой шагов */
+.flow{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;margin-top:60px}
+@media(max-width:980px){.flow{grid-template-columns:1fr}}
+.steps{display:flex;flex-direction:column}
+.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font:500 13px var(--mono);color:var(--text3);margin-bottom:12px}
+.step h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px}
+.step p{color:var(--text2);font-size:17px;margin:0;max-width:470px}
+.step .mob-shot{display:none}
+@media(max-width:980px){.step{min-height:0;opacity:1;padding:24px 0 40px}.step .mob-shot{display:block;margin-top:22px}.sticky{display:none}}
+.sticky{position:sticky;top:12vh;height:76vh;display:grid;place-items:center;perspective:1400px}
+.device{position:relative;width:min(520px,100%);aspect-ratio:5/4.2;border-radius:24px;background:linear-gradient(180deg,#141417,#0c0c0e);border:1px solid var(--border2);
+  box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;transform:rotateY(-14deg) rotateX(8deg);transform-style:preserve-3d;transition:transform .8s var(--ease);overflow:hidden}
+.device:hover{transform:rotateY(-6deg) rotateX(4deg)}
+.device .bar{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.device .bar i{width:11px;height:11px;border-radius:50%;background:var(--surface3)}
+.screen{position:absolute;inset:44px 0 0;padding:20px;opacity:0;transform:translateX(30px) scale(.98);transition:opacity .55s var(--ease),transform .55s var(--ease);pointer-events:none}
+.screen.on{opacity:1;transform:none}
+
+/* Мини-интерфейс внутри «экрана» */
+.ui-search{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--border2);background:var(--surface)}
+.ui-search .q{flex:1;font-weight:600}
+.ui-search .q .cur{display:inline-block;width:2px;height:1.05em;background:#fff;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.ui-search .go{padding:7px 14px;border-radius:10px;background:#fafafa;color:#09090b;font-weight:700;font-size:13px}
+.ui-tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.a{color:var(--amber);background:var(--amber-bg)}.tag.v{color:var(--violet);background:var(--violet-bg)}.tag.r{color:var(--red);background:var(--red-bg)}.tag.g{color:var(--green);background:var(--green-bg)}.tag.n{color:var(--text2);background:rgba(161,161,170,.1)}
+.ui-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ui-card{position:relative;padding:13px;border-radius:14px;border:1px solid var(--border);background:var(--surface);overflow:hidden;opacity:0;transform:translateY(10px)}
+.screen.on .ui-card{animation:cardin .5s var(--ease) forwards}
+.screen.on .ui-card:nth-child(2){animation-delay:.12s}.screen.on .ui-card:nth-child(3){animation-delay:.24s}.screen.on .ui-card:nth-child(4){animation-delay:.36s}
+@keyframes cardin{to{opacity:1;transform:none}}
+.ui-card b{display:block;font-size:14px;margin:8px 0 2px}
+.ui-card small{color:var(--text3);font-size:11.5px}
+.ui-card canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;-webkit-mask-image:radial-gradient(120% 100% at 100% 0,#000 20%,transparent 70%);mask-image:radial-gradient(120% 100% at 100% 0,#000 20%,transparent 70%)}
+.ui-card>*:not(canvas){position:relative}
+.ui-panel{border-radius:16px;border:1px solid var(--border);background:var(--surface);padding:16px;position:relative;overflow:hidden}
+.ui-panel h4{margin:6px 0 4px;font-size:20px;letter-spacing:-.02em}
+.ui-panel .addr{color:var(--text3);font-size:12.5px}
+.ui-reason{margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.02);font-size:13px;color:var(--text2)}
+.ui-reason b{color:var(--text)}
+.ui-check{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.ui-check span{padding:6px 10px;border-radius:9px;border:1px solid var(--border2);font-size:12px;font-weight:700}
+.ui-check span.on{background:#fafafa;color:#09090b}
+.ui-msg{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-size:14px;line-height:1.55;min-height:150px;white-space:pre-wrap}
+.ui-msg .cur{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.ui-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ui-btn{padding:9px 14px;border-radius:11px;font-weight:700;font-size:13px;border:1px solid var(--border2)}
+.ui-btn.p{background:#fafafa;color:#09090b}
+.ui-confirm{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--border2);background:var(--surface2);display:flex;align-items:center;gap:10px;font-size:13px;opacity:0;transform:translateY(8px)}
+.screen.on .ui-confirm{animation:cardin .5s 1.6s var(--ease) forwards}
+.ui-status{display:flex;flex-direction:column;gap:8px}
+.ui-lead{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;border:1px solid var(--border);background:var(--surface);font-size:14px}
+.ui-lead .who{flex:1;font-weight:700}
+.ui-lead small{display:block;color:var(--text3);font-weight:500;font-size:12px}
+.st{padding:4px 10px;border-radius:8px;font-size:11.5px;font-weight:800;transition:all .4s var(--ease)}
+.st.new{background:rgba(161,161,170,.12);color:var(--text2)}
+.st.sent{background:rgba(147,197,253,.12);color:#93c5fd}
+.st.remind{background:var(--amber-bg);color:var(--amber)}
+.st.reply{background:var(--green-bg);color:var(--green)}
+
+/* Плитки функций */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px}
+.tile{position:relative;grid-column:span 2;min-height:250px;border-radius:24px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  padding:26px;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,transform .5s var(--ease)}
+.tile:hover{border-color:var(--border2)}
+.tile.w3{grid-column:span 3}.tile.w4{grid-column:span 4}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}.tile,.tile.w3,.tile.w4{grid-column:span 2}}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--border2);background:var(--surface);margin-bottom:18px}
+.tile .ic svg{width:20px;height:20px}
+.tile h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
+.tile p{margin:0;color:var(--text2);font-size:15px;max-width:420px}
+.tile .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 60%)}
+.tile:hover .glow{opacity:1}
+.tile canvas.tmap{position:absolute;right:0;top:0;width:70%;height:100%;opacity:.55;-webkit-mask-image:linear-gradient(100deg,transparent 0,#000 60%);mask-image:linear-gradient(100deg,transparent 0,#000 60%);pointer-events:none}
+.tile>*:not(.glow):not(canvas){position:relative}
+.tile .extra{margin-top:20px}
+.vip{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font:800 10.5px var(--mono);letter-spacing:.14em;color:#fcd34d;background:rgba(252,211,77,.1);box-shadow:inset 0 0 0 1px rgba(252,211,77,.45);vertical-align:3px;margin-left:6px}
+.cities{display:flex;flex-wrap:wrap;gap:6px}
+.cities span{padding:6px 11px;border-radius:9px;border:1px solid var(--border2);background:var(--surface);font-size:13px;font-weight:700;opacity:0;transform:scale(.8)}
+.in .cities span{animation:pop .45s var(--ease) forwards}
+.in .cities span:nth-child(2){animation-delay:.1s}.in .cities span:nth-child(3){animation-delay:.2s}.in .cities span:nth-child(4){animation-delay:.3s}.in .cities span:nth-child(5){animation-delay:.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+.ai-lines{display:flex;flex-direction:column;gap:7px}
+.ai-lines i{height:9px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.05));width:0;transition:width 1.2s var(--ease)}
+.in .ai-lines i:nth-child(1){width:92%}.in .ai-lines i:nth-child(2){width:80%;transition-delay:.2s}.in .ai-lines i:nth-child(3){width:64%;transition-delay:.4s}
+.sync{display:flex;align-items:center;gap:12px;font:600 13px var(--mono);color:var(--text2)}
+.sync .dev{padding:9px 12px;border-radius:11px;border:1px solid var(--border2);background:var(--surface)}
+.sync .line{flex:1;height:2px;position:relative;background:var(--border2);overflow:hidden;border-radius:2px}
+.sync .line::after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:flowx 1.6s linear infinite}
+@keyframes flowx{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+
+/* Принципы */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:50px;border-top:1px solid var(--border)}
+@media(max-width:800px){.rules{grid-template-columns:1fr}}
+.rule{padding:34px 28px 34px 0;border-bottom:1px solid var(--border);display:flex;gap:22px}
+.rule:nth-child(odd){border-right:1px solid var(--border)}
+.rule:nth-child(even){padding-left:28px}
+@media(max-width:800px){.rule:nth-child(odd){border-right:0}.rule:nth-child(even){padding-left:0}}
+.rule .k{font:500 13px var(--mono);color:var(--text3);padding-top:6px}
+.rule h3{margin:0 0 8px;font-size:23px;letter-spacing:-.02em}
+.rule p{margin:0;color:var(--text2)}
+
+/* История */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-top:50px}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--border2),transparent)}
+.tl{position:relative;padding:0 0 28px}
+.tl::before{content:"";position:absolute;left:-27px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--text3)}
+.tl.in::before{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.5)}
+.tl .t{font:500 13px var(--mono);color:var(--text3)}
+.tl b{display:block;font-size:18px;margin:2px 0 4px}
+.tl p{margin:0;color:var(--text2);font-size:15px}
+.story-note{font-size:13px;color:var(--text3);margin-top:6px}
+
+/* Команда + демо */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.panel{position:relative;border-radius:26px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));padding:28px;overflow:hidden}
+.panel h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.panel>p{margin:0 0 22px;color:var(--text2)}
+.members{display:flex;flex-direction:column;gap:6px}
+.mem{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:15px;overflow:hidden;border:1px solid transparent;transition:border-color .2s}
+.mem:hover{border-color:var(--border)}
+.mem .bn{position:absolute;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000 90%);mask-image:linear-gradient(90deg,transparent 20%,#000 90%)}
+.mem>*:not(.bn){position:relative}
+.av{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.av .pd{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2.5px solid #0c0c0e}
+.mem .nm{font-weight:800;display:flex;gap:8px;align-items:center}
+.mem small{display:block;color:var(--text2);font-size:12.5px}
+.gold{background:linear-gradient(90deg,#fde68a,#f59e0b 45%,#fde68a 70%,#d97706);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.num{font:600 11px var(--mono);color:var(--text3);padding:2px 6px;border-radius:6px;background:var(--surface2)}
+.bn-aurora{background:linear-gradient(115deg,#0b1026,#1b4b6b,#2dd4bf,#7c3aed,#0b1026);background-size:400% 400%;animation:aurora 14s ease-in-out infinite}
+@keyframes aurora{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.bn-gold{background:linear-gradient(120deg,#2a1d06,#6b4a10 45%,#d4a72c 60%,#6b4a10 75%,#2a1d06);background-size:250% 100%;animation:goldsw 6s linear infinite}
+@keyframes goldsw{to{background-position:-250% 0}}
+.bn-ocean{background:linear-gradient(120deg,#0b2f4a,#126b80 60%,#5fb3b3)}
+.phone{position:relative;width:250px;height:470px;margin:0 auto;border-radius:40px;border:7px solid #1c1c20;background:#f6efe6;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+  transform:perspective(1200px) rotateY(-18deg) rotateX(6deg);transition:transform .8s var(--ease)}
+.panel:hover .phone{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg)}
+.phone .ps{padding:38px 20px;color:#2a1d14;font-family:Georgia,serif}
+.phone .pe{font:11px var(--font);letter-spacing:.14em;text-transform:uppercase;color:#7a6555}
+.phone .pt{font-size:34px;line-height:1;margin:10px 0 10px;font-weight:700}
+.phone .pg{font-size:14px;color:#7a6555;margin-bottom:18px}
+.phone .pb{display:inline-block;background:#b5562b;color:#fff;padding:10px 16px;border-radius:999px;font:700 12px var(--font);margin:0 6px 8px 0}
+.phone .pb.o{background:none;color:#2a1d14;border:1.5px solid #2a1d1433}
+.phone .pc{margin-top:16px;padding:12px;border-radius:14px;background:#fffaf3;font:12px var(--font);color:#2a1d14}
+.phone .pc div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #2a1d141f}
+.phone .bar2{position:absolute;left:10px;right:10px;bottom:12px;background:#111;color:#fff;border-radius:999px;font:11px var(--font);display:flex;justify-content:space-between;align-items:center;padding:5px 5px 5px 12px}
+.phone .bar2 b{background:#fff;color:#111;border-radius:999px;padding:5px 10px}
+
+/* Скачать */
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px;perspective:1600px}
+@media(max-width:900px){.dl{grid-template-columns:1fr}}
+.dcard{position:relative;border-radius:26px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.008));padding:28px;transform-style:preserve-3d;transition:transform .2s linear,border-color .3s;overflow:hidden}
+.dcard:hover{border-color:var(--border2)}
+.dcard.me{border-color:rgba(255,255,255,.3);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 30px 80px -30px rgba(255,255,255,.12)}
+.dcard .os{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dcard .os svg{width:30px;height:30px}
+.dcard h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.dcard .meta{font:12.5px var(--mono);color:var(--text3);margin-bottom:22px;min-height:20px}
+.dcard .btns{display:flex;flex-direction:column;gap:8px}
+.dcard .btn{width:100%}
+.dcard ul{margin:20px 0 0;padding:0 0 0 18px;color:var(--text2);font-size:14px}
+.dcard li{margin:4px 0}
+.badge-me{position:absolute;right:18px;top:18px;font:700 11px var(--mono);letter-spacing:.1em;color:#09090b;background:#fafafa;padding:4px 8px;border-radius:7px}
+
+/* Вопросы */
+.faq{margin-top:46px;border-top:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--border2);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.faq details[open] summary span{transform:rotate(45deg)}
+.faq details p{margin:0 0 24px;color:var(--text2);max-width:760px}
+
+/* Финал */
+.final{text-align:center;padding:150px 0 120px;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,7vw,96px)}
+.final .cta{justify-content:center}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.6;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 60%,#000,transparent);mask-image:radial-gradient(ellipse 60% 70% at 50% 60%,#000,transparent)}
+footer{border-top:1px solid var(--border);padding:34px 0 50px;color:var(--text3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--text)}
+
+.mob-shot .device{aspect-ratio:auto;width:100%}.mob-shot .screen{position:relative;inset:auto}
+@media(max-width:520px){.ui-cards{grid-template-columns:1fr}.ui-tags .tag{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.fade-up,h1 .word,.ui-card,.ui-confirm{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="glow"></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><img src="logo.svg" alt="">Наводка</a>
+  <div class="nav-links">
+    <a href="#how">Как работает</a>
+    <a href="#features">Возможности</a>
+    <a href="#rules">Принципы</a>
+    <a href="#download">Скачать</a>
+    <a href="#faq">Вопросы</a>
+  </div>
+  <a class="btn primary" href="#download">Скачать бесплатно</a>
+</nav>
+
+<main id="top">
+  <!-- Первый экран -->
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow fade-up" style="animation-delay:.05s"><i></i>Бесплатно · Mac · Windows · iPhone</span>
+      <h1 id="title"><span class="word">Клиенты</span> <span class="word">рядом.</span><br><span class="word dim">Наводка</span> <span class="word dim">покажет,</span> <span class="word dim">кому</span> <span class="word">вы&nbsp;нужны.</span></h1>
+      <p class="lead fade-up" style="animation-delay:.55s">Программа для фрилансеров: находит местный бизнес, честно показывает, <b>где не хватает сайта, соцсетей или дизайна</b>, и помогает написать первое сообщение по делу. Отправляете — вы сами.</p>
+      <div class="cta fade-up" style="animation-delay:.7s">
+        <a class="btn primary lg" id="heroDl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg><span>Скачать</span></a>
+        <a class="btn lg" href="#how">Как это работает</a>
+      </div>
+      <span class="cta-note fade-up" style="animation-delay:.85s" id="verNote">Без карты и подписки. Данные карты — OpenStreetMap.</span>
+    </div>
+    <div class="stage fade-up" style="animation-delay:.3s" id="stage">
+      <canvas id="city" aria-label="Пиксельный город: точки — найденные компании"></canvas>
+      <span class="chip a float" data-anchor="0" style="animation-delay:0s"><i></i>На карте сайта нет</span>
+      <span class="chip v float" data-anchor="1" style="animation-delay:-2s"><i></i>Только Instagram</span>
+      <span class="chip r float" data-anchor="2" style="animation-delay:-4s"><i></i>Сайт не открывается</span>
+      <span class="chip g float" data-anchor="3" style="animation-delay:-1s"><i></i>Ответили · договорились</span>
+      <span class="drag-hint">← потяните город →</span>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- Как работает -->
+  <section id="how">
+    <div class="wrap">
+      <div class="kicker reveal">Как это работает</div>
+      <h2 class="reveal d1">Четыре шага. <span class="dim">От «где искать» до «договорились».</span></h2>
+      <p class="sub reveal d2">Без таблиц, ботов и рассылок. Наводка ведёт по одному понятному пути — и каждый шаг занимает минуты.</p>
+
+      <div class="flow">
+        <div class="steps">
+          <div class="step" data-step="0">
+            <div class="n">01 — Найти</div>
+            <h3>Город и сфера — и через секунды список компаний</h3>
+            <p>Кофейни во Львове, барбершопы в Киеве, стоматологии сразу в трёх городах. Наводка берёт данные из открытой карты OpenStreetMap и сразу отмечает тех, у кого нет сайта или есть только соцсети.</p>
+            <div class="mob-shot"></div>
+          </div>
+          <div class="step" data-step="1">
+            <div class="n">02 — Понять повод</div>
+            <h3>Почему именно им нужна ваша услуга</h3>
+            <p>Сайт не открывается, нет защищённого соединения, не адаптирован под телефон, в подвале «© 2017». Если на карте сайта нет — Наводка попросит проверить Instagram: «не нашли» ещё не значит «нет».</p>
+            <div class="mob-shot"></div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="n">03 — Написать</div>
+            <h3>Сообщение, которое звучит как человек</h3>
+            <p>ИИ пишет первое сообщение на основе найденного повода и вашего наблюдения: дружелюбно, по-деловому или коротко, на украинском, русском или английском. Никаких выдуманных цифр и «я обожаю ваш кофе».</p>
+            <div class="mob-shot"></div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="n">04 — Отметить и не забыть</div>
+            <h3>Вы отправляете сами — Наводка помнит, кому напомнить</h3>
+            <p>Скопировать и открыть Instagram, Telegram или почту — одной кнопкой. После отправки статус «Написал», через пару дней — «Пора напомнить». Все ответы и договорённости — на экране «Сегодня».</p>
+            <div class="mob-shot"></div>
+          </div>
+        </div>
+        <div class="sticky">
+          <div class="device" id="device">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <!-- 1. Поиск -->
+            <div class="screen" data-screen="0">
+              <div class="ui-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="q"><span class="typed" data-text="кофейни · Львів, Київ"></span><span class="cur"></span></span><span class="go">Найти</span></div>
+              <div class="ui-tags"><span class="tag a"><i></i>155 на карте без сайта</span><span class="tag v"><i></i>14 только соцсети</span><span class="tag r"><i></i>4 с проблемами сайта</span></div>
+              <div class="ui-cards">
+                <div class="ui-card"><canvas data-seed="c1"></canvas><span class="tag a"><i></i>Сайта нет</span><b>Кав'ярня «Зерно»</b><small>Львів · Городоцька, 12</small></div>
+                <div class="ui-card"><canvas data-seed="c2"></canvas><span class="tag v"><i></i>Только Instagram</span><b>Black Bean</b><small>Київ · Саксаганського</small></div>
+                <div class="ui-card"><canvas data-seed="c3"></canvas><span class="tag r"><i></i>Сайт не открывается</span><b>Пекарня «Хліб»</b><small>Львів · Зелена, 42</small></div>
+                <div class="ui-card"><canvas data-seed="c4"></canvas><span class="tag g"><i></i>Сайт в порядке</span><b>Kredens Cafe</b><small>Львів · пл. Ринок</small></div>
+              </div>
+            </div>
+            <!-- 2. Повод -->
+            <div class="screen" data-screen="1">
+              <div class="ui-panel"><canvas data-seed="panel" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6;-webkit-mask-image:linear-gradient(100deg,transparent 10%,#000 60%);mask-image:linear-gradient(100deg,transparent 10%,#000 60%)"></canvas>
+                <div style="position:relative"><span class="tag n">Кофейня / кафе</span><h4>Кав'ярня «Зерно»</h4><div class="addr">Городоцька вулиця, 12, Львів</div></div>
+              </div>
+              <div class="ui-reason"><span class="tag a"><i></i>На карте сайта нет</span><div style="margin-top:8px"><b>Проверьте Instagram</b> — часто сайт указан там. Отметьте, что увидели:</div>
+                <div class="ui-check"><span>Сайт есть</span><span class="on" id="factOn">Сайта нет</span><span>Только Taplink</span></div></div>
+              <div class="ui-reason" style="margin-top:10px"><b>Ваше наблюдение:</b> меню только в сторис, цен нет, бронь — через директ.</div>
+            </div>
+            <!-- 3. Сообщение -->
+            <div class="screen" data-screen="2">
+              <div class="ui-tags" style="margin-top:0"><span class="tag n">Сайты</span><span class="tag n">Дружелюбный</span><span class="tag n">Instagram</span><span class="tag n">UA</span></div>
+              <div class="ui-msg"><span class="typed" data-text="Доброго дня! Зайшов до вас в Instagram — дуже затишна кав'ярня на Городоцькій. Помітив, що меню лише в сторіс, і сайту, схоже, поки немає. Я роблю прості сайти для кав'ярень: меню з цінами, години й бронь столика. Можу показати пару прикладів?"></span><span class="cur"></span></div>
+              <div class="ui-row"><span class="ui-btn">↻ Другой вариант</span><span class="ui-btn p">Скопировать и открыть Instagram ↗</span></div>
+            </div>
+            <!-- 4. Статусы -->
+            <div class="screen" data-screen="3">
+              <div class="ui-status">
+                <div class="ui-lead"><span class="who">Кав'ярня «Зерно»<small>написали сегодня в Instagram</small></span><span class="st sent" data-cycle="sent,reply">Написал</span></div>
+                <div class="ui-lead"><span class="who">Black Bean<small>написали 3 дня назад</small></span><span class="st remind">Напомнить</span></div>
+                <div class="ui-lead"><span class="who">Пекарня «Хліб»<small>ответили вчера</small></span><span class="st reply">Ответил</span></div>
+                <div class="ui-lead"><span class="who">Барбершоп «Борода»<small>повод: сайта нет</small></span><span class="st new">Новый</span></div>
+              </div>
+              <div class="ui-confirm">✓ Отметили: написали «Зерно». Напомним в понедельник.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Возможности -->
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker reveal">Возможности</div>
+      <h2 class="reveal d1">Всё для поиска клиентов. <span class="dim">Ничего лишнего.</span></h2>
+      <div class="bento">
+        <div class="tile w4 reveal"><div class="glow"></div><canvas class="tmap" data-seed="bento1"></canvas>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+          <h3>Поиск сразу по нескольким городам</h3>
+          <p>Любая сфера: кафе, салоны, стоматологии, автосервисы, отели. Добавьте несколько городов — Наводка соберёт всё в один список и отметит, кого вы уже добавили.</p>
+          <div class="extra cities"><span>Львів</span><span>Київ</span><span>Одеса</span><span>Варшава</span><span>+ свой город</span></div>
+        </div>
+        <div class="tile reveal d1"><div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Проверка сайта</h3>
+          <p>Открывается ли, есть ли https и мобильная версия, когда обновлялся. С датой проверки.</p>
+        </div>
+        <div class="tile reveal"><div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+          <h3>ИИ без выдумок</h3>
+          <p>Пишет по найденному поводу и вашему наблюдению. Цены и условия — только если вы их указали.</p>
+          <div class="extra ai-lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="tile reveal d1"><div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Чаты Telegram и Instagram</h3>
+          <p>Переписка с лидами прямо в программе, статусы «ждём ответа», «интересно», «сделка». На компьютере.</p>
+        </div>
+        <div class="tile reveal d2"><div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+          <h3>Экран «Сегодня»</h3>
+          <p>Кому пора напомнить, кто новый, кто ответил. 5–15 компаний в день — без хаоса.</p>
+        </div>
+        <div class="tile w3 reveal"><div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <h3>Один аккаунт — все устройства</h3>
+          <p>Лиды, заметки, проверки и статусы синхронизируются между Mac, Windows и iPhone. Начали утром на ноутбуке — продолжили в кафе с телефона.</p>
+          <div class="extra sync"><span class="dev">Mac</span><span class="line"></span><span class="dev">iPhone</span><span class="line"></span><span class="dev">Windows</span></div>
+        </div>
+        <div class="tile w3 reveal d1"><div class="glow"></div><canvas class="tmap" data-seed="bento2"></canvas>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>Экспорт и обновления</h3>
+          <p>Выгрузка в Excel или CSV для Google Таблиц. Новые версии приходят сами: на Windows ставятся по кнопке «Перезапустить», на iPhone — когда приложение свёрнуто.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Принципы -->
+  <section id="rules">
+    <div class="wrap">
+      <div class="kicker reveal">Принципы</div>
+      <h2 class="reveal d1">Честно — <span class="dim">это фича.</span></h2>
+      <p class="sub reveal d2">Владельцы бизнеса устали от спама. Поэтому Наводка помогает писать редко, лично и по делу.</p>
+      <div class="rules">
+        <div class="rule reveal"><span class="k">01</span><div><h3>Никогда не отправляет сама</h3><p>Программа готовит текст и открывает чат. Кнопку «Отправить» всегда нажимаете вы.</p></div></div>
+        <div class="rule reveal d1"><span class="k">02</span><div><h3>Не выдумывает факты</h3><p>У каждого признака есть источник и дата. «Не нашли сайт» — не то же самое, что «сайта нет», и Наводка это различает.</p></div></div>
+        <div class="rule reveal"><span class="k">03</span><div><h3>Без серых входов</h3><p>Никаких неофициальных логинов в Instagram и массовых рассылок. Ваши аккаунты в безопасности.</p></div></div>
+        <div class="rule reveal d1"><span class="k">04</span><div><h3>Мало, но каждый день</h3><p>Не тысячи контактов, а 5–15 компаний с настоящим поводом. Так отвечают чаще.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- История -->
+  <section id="story">
+    <div class="wrap">
+      <div class="kicker reveal">Как выглядит утро</div>
+      <h2 class="reveal d1">Кофе, Наводка <span class="dim">и три новых диалога.</span></h2>
+      <div class="story">
+        <div>
+          <p class="sub reveal d2">Пример обычного утра фрилансера, который делает сайты для кафе. Двадцать минут — и работа на день уже в движении.</p>
+          <p class="story-note reveal d3">Сценарий для примера, а не отзыв.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl reveal"><span class="t">09:00</span><b>«Сегодня»: двоим пора напомнить</b><p>Black Bean молчит три дня — Наводка предлагает короткое вежливое напоминание без давления.</p></div>
+          <div class="tl reveal"><span class="t">09:05</span><b>Поиск: кофейни во Львове и Киеве</b><p>155 без сайта на карте. Отбор — те, у кого есть Instagram, но нет сайта.</p></div>
+          <div class="tl reveal"><span class="t">09:12</span><b>Проверка в Instagram</b><p>У «Зерна» меню только в сторис. Отмечено: «Сайта нет», плюс своё наблюдение.</p></div>
+          <div class="tl reveal"><span class="t">09:15</span><b>Сообщение готово</b><p>ИИ написал черновик, поправил одно слово — скопировал и отправил сам.</p></div>
+          <div class="tl reveal"><span class="t">09:20</span><b>Статус «Написал» и напоминание на понедельник</b><p>Остальное Наводка помнит за вас.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Команда и демо-сайты -->
+  <section id="more">
+    <div class="wrap">
+      <div class="kicker reveal">Больше, чем поиск</div>
+      <h2 class="reveal d1">Команда и демо-сайты.</h2>
+      <div class="duo">
+        <div class="panel reveal">
+          <h3>Команда</h3>
+          <p>Видно, кто сейчас в Наводке и кто в работе. Свой ник, аватар из галереи и баннер. Почту не видит никто, а при желании можно стать «Анонимом».</p>
+          <div class="members">
+            <div class="mem"><div class="bn bn-aurora"></div><span class="av" style="background:radial-gradient(120% 120% at 30% 20%,#c4b5fd,#7e22ce 60%)">👾<i class="pd" style="background:#22c55e;box-shadow:0 0 10px #22c55e"></i></span><div><span class="nm"><span class="gold">Олег</span><span class="num">№001</span></span><small>делаю сайты для кафе</small></div></div>
+            <div class="mem"><div class="bn bn-gold"></div><span class="av" style="background:radial-gradient(120% 120% at 30% 20%,#7dd3fc,#0e7490 60%)">☕<i class="pd" style="background:#22c55e"></i></span><div><span class="nm"><span class="gold">Андрей</span><span class="num">№002</span><span class="vip" style="margin:0">VIP</span></span><small>SMM · Киев</small></div></div>
+            <div class="mem"><div class="bn bn-ocean"></div><span class="av" style="background:radial-gradient(120% 120% at 30% 20%,#fda4af,#be123c 60%)">М<i class="pd" style="background:#eab308"></i></span><div><span class="nm">Марина <span class="num">№003</span></span><small>в программе</small></div></div>
+            <div class="mem"><span class="av" style="background:#3f3f46">?<i class="pd" style="background:#71717a"></i></span><div><span class="nm" style="color:var(--text3)">Аноним <span class="num">№004</span></span><small>был 2 ч назад</small></div></div>
+          </div>
+        </div>
+        <div class="panel reveal d1">
+          <h3>Демо-сайт за минуту <span class="vip">VIP</span></h3>
+          <p>Сайт-пример из настоящих данных компании: адрес, часы, телефоны, карта. Отправьте ссылку в сообщении — и владелец сразу увидит, как мог бы выглядеть его сайт.</p>
+          <div class="phone">
+            <div class="ps"><div class="pe">Кав'ярня · Львів</div><div class="pt">Зерно</div><div class="pg">Кава, сніданки та тиша в центрі</div>
+              <span class="pb">Подзвонити</span><span class="pb o">Як дістатися</span>
+              <div class="pc"><div><b>Пн–Пт</b><span>08:00–20:00</span></div><div><b>Сб–Нд</b><span>09:00–21:00</span></div></div></div>
+            <div class="bar2"><span>Зроблено: Олег</span><b>Хочу такий сайт</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Скачать -->
+  <section id="download">
+    <div class="wrap">
+      <div class="kicker reveal">Скачать</div>
+      <h2 class="reveal d1">Бесплатно. <span class="dim">На всём, что у вас есть.</span></h2>
+      <p class="sub reveal d2" id="relInfo">Последняя версия подтягивается автоматически.</p>
+      <div class="dl">
+        <div class="dcard reveal" data-os="mac">
+          <div class="os"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.4-4.1zM14 5.5c.7-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg><h3>Mac</h3></div>
+          <div class="meta" data-meta>macOS 11 и новее</div>
+          <div class="btns"><a class="btn primary" data-asset="Mac-Apple-Silicon" href="#">Apple Silicon (M1–M4)</a><a class="btn" data-asset="Mac-Intel" href="#">Intel</a></div>
+          <ul><li>Откройте .dmg и перетащите в «Программы»</li><li>Первый запуск: правый клик → «Открыть»</li><li>Обновления — табличкой в программе</li></ul>
+        </div>
+        <div class="dcard reveal d1" data-os="win">
+          <div class="os"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><h3>Windows</h3></div>
+          <div class="meta" data-meta>Windows 10 и 11</div>
+          <div class="btns"><a class="btn primary" data-asset="Setup" href="#">Установщик</a><a class="btn" data-asset="Portable" href="#">Портативная версия</a></div>
+          <ul><li>Если Windows предупредит — «Подробнее» → «Выполнить в любом случае»</li><li>Установщик обновляется сам</li></ul>
+        </div>
+        <div class="dcard reveal d2" data-os="ios">
+          <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><h3>iPhone</h3></div>
+          <div class="meta" data-meta>iOS 14 и новее</div>
+          <div class="btns"><a class="btn primary" data-asset="iPhone.ipa" href="#">Скачать .ipa</a></div>
+          <ul><li>Файл без подписи — установите своим сертификатом (как обычные .ipa)</li><li>Интерфейс обновляется сам</li><li>Чаты и экспорт — в версии для компьютера</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы -->
+  <section id="faq" style="padding-top:40px">
+    <div class="wrap">
+      <div class="kicker reveal">Вопросы</div>
+      <h2 class="reveal d1">Коротко о важном.</h2>
+      <div class="faq">
+        <details class="reveal"><summary>Это правда бесплатно?<span>+</span></summary><p>Да. Поиск, карточки, сообщения, лиды, экспорт и синхронизация — бесплатно. Позже появится VIP с дополнительными штуками вроде демо-сайтов и живых баннеров.</p></details>
+        <details class="reveal"><summary>Откуда берутся компании?<span>+</span></summary><p>Из OpenStreetMap — открытой карты мира. Наводка показывает источник и дату каждого факта и честно пишет «не нашли», если данных нет.</p></details>
+        <details class="reveal"><summary>Программа будет писать людям сама?<span>+</span></summary><p>Нет и не будет. Наводка готовит текст и открывает нужный чат, а отправляете вы. Никаких рассылок и ботов.</p></details>
+        <details class="reveal"><summary>Нужен ли ключ для ИИ?<span>+</span></summary><p>Без ИИ работают шаблоны сообщений. Чтобы тексты были живее, подключите свой ключ ИИ в настройках — проверка займёт минуту.</p></details>
+        <details class="reveal"><summary>Что видят другие участники?<span>+</span></summary><p>Только ник, аватар, баннер, статус и счётчики за неделю. Почту не видит никто. Можно скрыть профиль — тогда вы «Аноним».</p></details>
+        <details class="reveal"><summary>Как обновлять?<span>+</span></summary><p>Никак — программа сама сообщает о новой версии. На Windows она скачивается сама, на Mac появляется кнопка «Скачать», на iPhone интерфейс обновляется в фоне.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <canvas id="finalMap"></canvas>
+    <div class="wrap">
+      <h2 class="reveal">Ваши клиенты <span class="dim">уже на карте.</span></h2>
+      <p class="sub reveal d1" style="margin:0 auto 34px">Найдите первых сегодня — это займёт пару минут.</p>
+      <div class="cta reveal d2"><a class="btn primary lg" href="#download">Скачать Наводку</a></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="logo.svg" alt="" style="width:26px;height:26px;border-radius:7px">Наводка</span>
+    <span>Данные карты © участники OpenStreetMap</span>
+    <span id="footVer">Mac · Windows · iPhone</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const $ = (s, r = document) => r.querySelector(s)
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)]
+
+  // Шапка и свет за курсором
+  const nav = $('#nav'), glow = $('#glow')
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true })
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; glow.style.opacity = 1; glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' }, { passive: true })
+
+  // Слова заголовка по очереди
+  $$('#title .word').forEach((w, i) => (w.style.animationDelay = 0.12 + i * 0.07 + 's'))
+
+  // Бегущая строка
+  const cats = ['Кофейни', 'Барбершопы', 'Салоны красоты', 'Стоматологии', 'Пекарни', 'Фитнес', 'Автосервисы', 'Цветы', 'Отели', 'Рестораны', 'Ветклиники', 'Йога-студии']
+  $('#ticker').innerHTML = [...cats, ...cats].map((c) => `<span>${c}</span>`).join('')
+
+  // Появление при прокрутке
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' })
+  $$('.reveal, .tl').forEach((el) => io.observe(el))
+
+  // ── Генератор «пикселей»: детерминированный случайный ──
+  function rng(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) } return () => { h += 0x6d2b79f5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+
+  // Плоская пиксельная карта (для карточек и плиток)
+  function pixelMap(cv, seed, { cell = 5, accent = '#fdba74', pin = [0.78, 0.35], animate = true } = {}) {
+    const ctx = cv.getContext('2d'); const dpr = Math.min(2, devicePixelRatio || 1)
+    let w, h, cols, rows, cells, shade, lights = [], vis = false, raf = 0
+    const r = rng(seed)
+    function gen() {
+      w = cv.clientWidth; h = cv.clientHeight; if (!w || !h) return false
+      cv.width = w * dpr; cv.height = h * dpr; cols = Math.ceil(w / cell); rows = Math.ceil(h / cell)
+      cells = new Uint8Array(cols * rows).fill(1); shade = new Float32Array(cols * rows).map(() => r())
+      for (let y = 2 + (r() * 4 | 0); y < rows; y += 5 + (r() * 6 | 0)) for (let x = 0; x < cols; x++) cells[y * cols + x] = 0
+      for (let x = 2 + (r() * 5 | 0); x < cols; x += 6 + (r() * 8 | 0)) for (let y = 0; y < rows; y++) cells[y * cols + x] = 0
+      for (let i = 0; i < cols * rows / 140; i++) { const cx = r() * cols | 0, cy = r() * rows | 0, ww = 2 + (r() * 5 | 0), hh = 2 + (r() * 4 | 0); for (let y = cy; y < Math.min(rows, cy + hh); y++) for (let x = cx; x < Math.min(cols, cx + ww); x++) if (cells[y * cols + x] === 1) cells[y * cols + x] = 2 }
+      lights = []; for (let i = 0; i < 30; i++) { const k = r() * cells.length | 0; if (cells[k] === 1) lights.push({ k, ph: r() * 6.3, sp: .5 + r() }) }
+      return true
+    }
+    function draw(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); const s = cell - 1
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = y * cols + x, c = cells[i]; if (!c) continue
+        if (c === 1) ctx.fillStyle = `rgba(255,255,255,${.05 + shade[i] * .07})`; else { ctx.fillStyle = accent; ctx.globalAlpha = .09 + shade[i] * .05 }
+        ctx.fillRect(x * cell, y * cell, s, s); ctx.globalAlpha = 1 }
+      for (const l of lights) { const a = Math.max(0, Math.sin(t / 1000 * l.sp + l.ph)); if (a < .05) continue; ctx.fillStyle = `rgba(255,255,255,${.12 + a * .35})`; ctx.fillRect((l.k % cols) * cell, (l.k / cols | 0) * cell, s, s) }
+      if (pin) { const px = Math.round(pin[0] * w / cell), py = Math.round(pin[1] * h / cell)
+        for (let k = 0; k < 2; k++) { const ph = (t / 1600 + k / 2) % 1, rad = 1 + (ph * 7 | 0); ctx.fillStyle = accent; ctx.globalAlpha = (1 - ph) * .6
+          for (let d = 0; d < rad * 4; d++) { const q = d / rad | 0, o = d % rad; const dx = [o, rad - o, -o, -(rad - o)][q], dy = [-(rad - o), o, rad - o, -o][q]; ctx.fillRect((px + dx) * cell, (py + dy) * cell, s, s) } }
+        ctx.globalAlpha = 1; ctx.fillStyle = accent; for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) ctx.fillRect((px + dx) * cell, (py + dy) * cell, s, s) }
+    }
+    let last = 0
+    const loop = (t) => { if (!vis) { raf = 0; return } raf = requestAnimationFrame(loop); if (t - last < 40) return; last = t; draw(t) }
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { if (!cells && !gen()) return; if (!animate || reduced) draw(1200); else if (!raf) raf = requestAnimationFrame(loop) } }).observe(cv)
+    new ResizeObserver(() => { if (vis && gen()) draw(performance.now()) }).observe(cv)
+  }
+  const accents = ['#fdba74', '#c4b5fd', '#fca5a5', '#86efac']
+  $$('canvas[data-seed]').forEach((cv, i) => pixelMap(cv, cv.dataset.seed, { cell: cv.classList.contains('tmap') ? 6 : 4, accent: accents[i % 4] }))
+  pixelMap($('#finalMap'), 'final', { cell: 7, accent: '#fafafa', pin: [0.5, 0.62] })
+
+  // ── 3D пиксельный город на первом экране ──
+  ;(function city() {
+    const cv = $('#city'), ctx = cv.getContext('2d'), stage = $('#stage')
+    const N = 20, r = rng('navodka-city')
+    const grid = [] // {h, kind, color}
+    const road = (i) => i % 5 === 2
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const isRoad = road(x) || road(y)
+      const d = Math.hypot(x - N / 2 + .5, y - N / 2 + .5) / (N / 2)
+      const park = !isRoad && r() < .08
+      const h = isRoad || park ? 0 : Math.max(1, Math.round((1 - d * .75) * (2 + r() * 6) * (r() < .12 ? 1.8 : 1)))
+      grid.push({ x, y, h, kind: isRoad ? 'road' : park ? 'park' : 'b', s: r() })
+    }
+    // Компании-«наводки» с маяками
+    const picks = [[3, 3], [14, 6], [7, 13], [16, 16], [11, 9], [1, 17]].map(([x, y], i) => ({ x, y, color: ['#fdba74', '#c4b5fd', '#fca5a5', '#86efac', '#fdba74', '#c4b5fd'][i], ph: i * .7 }))
+    picks.forEach((p) => { const g = grid[p.y * N + p.x]; if (g.kind !== 'b') { g.kind = 'b'; g.h = 2 } p.g = g })
+    const chips = $$('.chip', stage)
+
+    let W, H, dpr = Math.min(2, devicePixelRatio || 1), ang = .55, target = .55, tilt = 0, tiltT = 0, vis = true, drag = null, raf = 0
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr }
+    size(); new ResizeObserver(size).observe(cv)
+
+    function proj(x, y, z, S, cx, cy, ca, sa, k) {
+      const X = x - N / 2, Y = y - N / 2
+      const xr = X * ca - Y * sa, yr = X * sa + Y * ca
+      return [cx + (xr - yr) * S * .866, cy + (xr + yr) * S * k - z * S * .9, xr + yr]
+    }
+    function poly(pts, fill) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); ctx.fillStyle = fill; ctx.fill() }
+
+    function draw(t) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H)
+      const S = Math.min(W, H * 1.5) / (N * 1.35), cx = W / 2, cy = H * .5 - N * S * .05
+      const ca = Math.cos(ang), sa = Math.sin(ang), k = .5 + tilt * .12
+      const items = grid.map((g) => { const c = [g.x + .5 - N / 2, g.y + .5 - N / 2]; return { g, d: (c[0] * ca - c[1] * sa) + (c[0] * sa + c[1] * ca) } }).sort((a, b) => a.d - b.d)
+      // Земля
+      const corners = [[0, 0], [N, 0], [N, N], [0, N]].map(([x, y]) => proj(x, y, 0, S, cx, cy, ca, sa, k))
+      poly(corners, 'rgba(255,255,255,.025)')
+      const anchors = []
+      for (const { g } of items) {
+        const { x, y, h } = g
+        const z = h * .55
+        const p = (dx, dy, dz) => proj(x + dx, y + dy, dz, S, cx, cy, ca, sa, k)
+        if (g.kind === 'road') { if ((x + y + (t / 400 | 0)) % 11 === 0) poly([p(.35, .35, 0), p(.65, .35, 0), p(.65, .65, 0), p(.35, .65, 0)], 'rgba(255,255,255,.35)'); continue }
+        if (g.kind === 'park') { poly([p(.08, .08, 0), p(.92, .08, 0), p(.92, .92, 0), p(.08, .92, 0)], `rgba(134,239,172,${.08 + g.s * .08})`); continue }
+        const a = .08, b = .92
+        const top = [p(a, a, z), p(b, a, z), p(b, b, z), p(a, b, z)]
+        // Видимые боковые грани: нормали ±x, ±y после поворота
+        const faces = [
+          { n: [1, 0], pts: [p(b, a, 0), p(b, b, 0), p(b, b, z), p(b, a, z)] },
+          { n: [-1, 0], pts: [p(a, b, 0), p(a, a, 0), p(a, a, z), p(a, b, z)] },
+          { n: [0, 1], pts: [p(b, b, 0), p(a, b, 0), p(a, b, z), p(b, b, z)] },
+          { n: [0, -1], pts: [p(a, a, 0), p(b, a, 0), p(b, a, z), p(a, a, z)] }
+        ]
+        const base = 22 + g.s * 16
+        for (const f of faces) {
+          const nx = f.n[0] * ca - f.n[1] * sa, ny = f.n[0] * sa + f.n[1] * ca
+          const vis = nx + ny; if (vis <= 0) continue
+          const light = nx > ny ? 1.25 : .8
+          poly(f.pts, `rgb(${base * light | 0},${base * light | 0},${(base + 4) * light | 0})`)
+          // Окна
+          if (h >= 2) {
+            for (let lvl = 1; lvl < h; lvl++) {
+              const on = Math.sin(t / 900 * (.4 + g.s) + lvl * 3.1 + x * 1.7 + y) > .55
+              if (!on) continue
+              const zz = lvl * .55 - .25, m = (f.pts[0][0] + f.pts[1][0]) / 2, mz = proj(0, 0, 0, S, 0, 0, 1, 0, k)
+              const q0 = f.pts[0], q1 = f.pts[1], tt = .5
+              const wx = q0[0] + (q1[0] - q0[0]) * tt, wy = q0[1] + (q1[1] - q0[1]) * tt - zz * S * .9
+              ctx.fillStyle = 'rgba(253,230,170,.75)'; ctx.fillRect(wx - S * .1, wy - S * .1, S * .2, S * .16)
+            }
+          }
+        }
+        const pk = picks.find((q) => q.g === g)
+        poly(top, pk ? pk.color : `rgb(${46 + g.s * 22 | 0},${46 + g.s * 22 | 0},${52 + g.s * 22 | 0})`)
+        if (pk) {
+          const c = p(.5, .5, z)
+          // Луч и волны
+          const beam = ctx.createLinearGradient(c[0], c[1] - S * 7, c[0], c[1])
+          beam.addColorStop(0, 'rgba(255,255,255,0)'); beam.addColorStop(1, pk.color)
+          ctx.globalAlpha = .55; ctx.fillStyle = beam; ctx.fillRect(c[0] - S * .09, c[1] - S * 7, S * .18, S * 7); ctx.globalAlpha = 1
+          for (let w = 0; w < 2; w++) { const ph = ((t / 1800 + pk.ph + w / 2) % 1); ctx.strokeStyle = pk.color; ctx.globalAlpha = (1 - ph) * .8; ctx.lineWidth = 1.5
+            ctx.beginPath(); ctx.ellipse(c[0], c[1], S * (.4 + ph * 2.2), S * (.4 + ph * 2.2) * k * 1.15, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1 }
+          anchors[picks.indexOf(pk)] = [c[0], c[1] - S * 7.4]
+        }
+      }
+      chips.forEach((ch) => { const a = anchors[+ch.dataset.anchor]; if (!a) return; ch.style.transform = `translate(${a[0] - ch.offsetWidth / 2 - cv.offsetLeft * 0 + (cv.offsetLeft)}px, ${a[1] - ch.offsetHeight + cv.offsetTop}px)` })
+    }
+    chips.forEach((c) => { c.style.left = '0'; c.style.top = '0' })
+
+    let last = 0
+    function loop(t) {
+      if (!vis) { raf = 0; return }
+      raf = requestAnimationFrame(loop)
+      if (t - last < 30) return
+      last = t
+      if (!drag && !reduced) target += .0016
+      ang += (target - ang) * .08; tilt += (tiltT - tilt) * .06
+      draw(t)
+    }
+    cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, a: target }; cv.setPointerCapture(e.pointerId) })
+    cv.addEventListener('pointermove', (e) => { if (drag) target = drag.a + (e.clientX - drag.x) / 160 })
+    const end = () => { drag = null }
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end)
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tiltT = (e.clientY / innerHeight - .5) * 2 }, { passive: true })
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop) }).observe(cv)
+    if (reduced) draw(0)
+  })()
+
+  // ── Путь: шаги и «экран» ──
+  const steps = $$('.step'), screens = $$('.screen')
+  function typeIn(el) {
+    const text = el.dataset.text; if (el._t) clearInterval(el._t); el.textContent = ''; let i = 0
+    if (reduced) { el.textContent = text; return }
+    el._t = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(el._t) }, text.length > 60 ? 18 : 55)
+  }
+  function show(n) {
+    steps.forEach((s, i) => s.classList.toggle('on', i === n))
+    screens.forEach((s, i) => {
+      const on = i === n
+      if (on && !s.classList.contains('on')) { s.classList.add('on'); $$('.typed', s).forEach(typeIn)
+        if (n === 3) { const st = $('[data-cycle]', s); st.className = 'st sent'; st.textContent = 'Написал'; setTimeout(() => { st.className = 'st reply'; st.textContent = 'Ответил' }, 2600) } }
+      else if (!on) s.classList.remove('on')
+    })
+  }
+  // Активный шаг — тот, чей центр ближе к середине экрана
+  let curStep = -1
+  const pickStep = () => {
+    const mid = innerHeight / 2; let best = 0, bd = Infinity
+    steps.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i } })
+    if (best !== curStep) { curStep = best; show(best) }
+  }
+  addEventListener('scroll', pickStep, { passive: true }); pickStep()
+  // На телефоне — копии экранов под каждым шагом
+  if (matchMedia('(max-width:980px)').matches) {
+    steps.forEach((st, i) => { const host = $('.mob-shot', st); const dev = $('#device').cloneNode(false); dev.removeAttribute('id'); dev.style.transform = 'none'; dev.appendChild($('.bar', $('#device')).cloneNode(true)); const sc = screens[i].cloneNode(true); sc.classList.add('on'); dev.appendChild(sc); host.appendChild(dev)
+      $$('canvas[data-seed]', sc).forEach((cv, j) => pixelMap(cv, cv.dataset.seed + 'm', { cell: 4, accent: accents[j % 4] }))
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $$('.typed', sc).forEach(typeIn); o.disconnect() } }, { threshold: .4 }).observe(sc) })
+  }
+
+  // ── Наклон карточек и свет в плитках ──
+  $$('.tile, .dcard').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height
+      el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%')
+      if (!reduced) el.style.transform = `perspective(1000px) rotateY(${(px - .5) * 6}deg) rotateX(${-(py - .5) * 6}deg) translateY(-2px)`
+    })
+    el.addEventListener('pointerleave', () => { el.style.transform = '' })
+  })
+
+  // ── Скачать: свежие файлы из последнего выпуска ──
+  const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const myOs = isIOS ? 'ios' : /Mac/.test(navigator.platform || ua) ? 'mac' : /Win/.test(navigator.platform || ua) ? 'win' : null
+  const osName = { mac: 'Mac', win: 'Windows', ios: 'iPhone' }
+  if (myOs) { const card = $(`.dcard[data-os="${myOs}"]`); card.classList.add('me'); card.insertAdjacentHTML('afterbegin', '<span class="badge-me">ВАША СИСТЕМА</span>'); $('#heroDl span').textContent = 'Скачать для ' + osName[myOs] }
+  const REL = 'https://github.com/daraqn7-hash/navodka-releases/releases/latest'
+  $$('[data-asset]').forEach((a) => (a.href = REL))
+  fetch('https://api.github.com/repos/daraqn7-hash/navodka-releases/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
+    if (!rel) return
+    const v = String(rel.tag_name || '').replace(/^v/, '')
+    const date = new Date(rel.published_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+    $('#relInfo').textContent = `Версия ${v} · вышла ${date}. Обновления потом приходят сами.`
+    $('#verNote').textContent = `Версия ${v} · без карты и подписки. Данные карты — OpenStreetMap.`
+    $('#footVer').textContent = `Версия ${v} · Mac · Windows · iPhone`
+    $$('[data-asset]').forEach((a) => {
+      const f = (rel.assets || []).find((x) => x.name.includes(a.dataset.asset) && !x.name.endsWith('.blockmap'))
+      if (!f) return
+      a.href = f.browser_download_url
+      const mb = Math.round(f.size / 1048576)
+      a.insertAdjacentHTML('beforeend', ` <span class="mono" style="opacity:.55;font-size:12px;font-weight:400">${mb} МБ</span>`)
+    })
+    if (myOs) {
+      const pick = myOs === 'mac' ? (/(arm|Apple)/i.test(ua) ? 'Mac-Apple-Silicon' : 'Mac-Apple-Silicon') : myOs === 'win' ? 'Setup' : 'iPhone.ipa'
+      const f = (rel.assets || []).find((x) => x.name.includes(pick) && !x.name.endsWith('.blockmap'))
+      if (f) $('#heroDl').href = f.browser_download_url
+    }
+  }).catch(() => {})
+})()
+</script>
+</body>
+</html>

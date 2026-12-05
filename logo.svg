@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="tile"><rect width="512" height="512" rx="92"/></clipPath>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#fff" stroke-opacity=".24" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="#fff" fill-opacity=".42"/>
+    </pattern>
+    <pattern id="majorGrid" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128 0H0V128" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+    </pattern>
+    <linearGradient id="letter" x1="140" y1="360" x2="372" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".83"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="92" fill="#050608"/>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#grid)"/>
+    <rect width="512" height="512" fill="url(#majorGrid)"/>
+  </g>
+  <ellipse cx="256" cy="256" rx="190" ry="194" fill="url(#glow)"/>
+  <!-- architectural monogram: chamfered uprights with a faceted bridge -->
+  <path d="M132 372V140L160 112H190V282L326 400H300L132 372Z" fill="#fff" fill-opacity=".12"/>
+  <path d="M160 112H190V282L326 400H286L160 292V112Z" fill="url(#letter)"/>
+  <path d="M322 400V230L186 112H226L352 222V372L322 400Z" fill="#fff" fill-opacity=".2"/>
+  <path d="M322 400V230L186 112H226L352 222V372L322 400Z" stroke="url(#letter)" stroke-width="7" stroke-linejoin="bevel"/>
+  <path d="M132 372V140L160 112H190M160 112V292L286 400H326L352 372V222" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/>
+  <path d="M119 126H147M338 208L360 228M308 410H337M121 385H145" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="160" cy="112" r="4" fill="#fff"/>
+  <circle cx="322" cy="400" r="4" fill="#fff"/>
+</svg>
