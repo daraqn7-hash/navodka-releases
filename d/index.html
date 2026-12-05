@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Демо-сайт">
+<title>Демо-сайт</title>
+<style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}
+.m{font:15px -apple-system,"Segoe UI",Roboto,sans-serif;color:#777;display:grid;place-items:center;height:100%;text-align:center;padding:20px;box-sizing:border-box}</style>
+</head><body><div class="m" id="m">Загрузка…</div>
+<script>
+// Показ демо-сайта «Наводки»: берём страницу по id из ссылки и показываем в изолированном окне (без скриптов)
+(function () {
+  var id = location.search.slice(1).toLowerCase().replace(/[^a-z0-9]/g, '');
+  var m = document.getElementById('m');
+  if (!id) { m.textContent = 'Страница не найдена'; return; }
+  fetch('https://zbdckkmlxlgortiauqej.supabase.co/rest/v1/rpc/demo_view', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_HCJ1bepfhvZBQ0xx0ccI6A_HakcwSRJ', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_id: id })
+  }).then(function (r) { return r.json(); }).then(function (h) {
+    if (typeof h !== 'string' || !h) { m.textContent = 'Страница не найдена или удалена'; return; }
+    var t = new DOMParser().parseFromString(h, 'text/html').title;
+    if (t) document.title = t;
+    var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+    f.srcdoc = h;
+    document.body.replaceChildren(f);
+  }).catch(function () { m.textContent = 'Не удалось загрузить — проверьте интернет'; });
+})();
+</script></body></html>
